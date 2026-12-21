@@ -1,0 +1,13 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment: { POSTGRES_USER: stay, POSTGRES_PASSWORD: stay, POSTGRES_DB: stay }
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U stay"], interval: 2s, retries: 20 }
+  api:
+    build: ./backend
+    environment: { DB_HOST: db }
+    depends_on: { db: { condition: service_healthy } }
+  web:
+    build: ./frontend
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on: [api]

@@ -1,0 +1,5 @@
+body{font:15px system-ui;margin:auto;max-width:1100px;padding:16px;background:#f6f4ef;color:#172a2e}
+input,select,button{font:inherit;padding:8px;margin:4px}button{background:#0d6b63;color:#fff;border:0;border-radius:6px}
+article{background:#fff;border-radius:10px;padding:14px;margin-bottom:10px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}#map{height:480px;position:sticky;top:8px}
+@media(max-width:700px){.split{grid-template-columns:1fr}#map{height:260px;position:static}}

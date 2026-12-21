@@ -1,0 +1,10 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose build
+      - run: docker compose run --rm api sh -c "pip install ruff && ruff check . && python manage.py test stay"
+      - run: docker compose run --rm --no-deps web npm run typecheck
